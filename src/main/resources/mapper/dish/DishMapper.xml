@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.youlai.boot.dish.mapper.DishMapper">
+
+    <select id="selectDishes" resultType="com.youlai.boot.dish.model.entity.Dish">
+        SELECT * FROM dish
+        <where>
+            <if test="query.category != null and query.category != ''">
+                AND category = #{query.category}
+            </if>
+            <if test="query.keyword != null and query.keyword != ''">
+                AND (name LIKE CONCAT('%', #{query.keyword}, '%') OR description LIKE CONCAT('%', #{query.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectDishById" resultType="com.youlai.boot.dish.model.entity.Dish">
+        SELECT * FROM dish WHERE id = #{id}
+    </select>
+
+</mapper>
